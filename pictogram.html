@@ -1,0 +1,235 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-Hant"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;小二數學練習：象形圖&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #fdf6e3;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.pictogram-cell {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 60px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.icon {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.correct {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #dcfce7 !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #22c55e !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.incorrect {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #fee2e2 !important;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #ef4444 !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="p-4 md:p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-6 md:p-10 border-4 border-yellow-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 標題與功能按鈕 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-3xl font-bold text-orange-600 mb-2"&gt;🍎 森林水果店 (隨機版)&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-600 font-medium"&gt;觀察象形圖，數一數並計算答案&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="generateExercise()" class="mt-4 bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-2 px-6 rounded-lg transition-colors shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>🔄 換一組題目</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 圖例 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-orange-50 p-4 rounded-xl mb-8 text-center border-2 border-orange-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg font-bold text-orange-800"&gt;圖例：每個圖形代表 &lt;span class="bg-white px-2 py-1 rounded border"&gt;1&lt;/span&gt; 個水果&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 象形圖表格 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="overflow-x-auto mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;table class="w-full border-collapse border-4 border-orange-200 text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tr class="bg-orange-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;th class="border-2 border-orange-200 p-4 w-1/4 text-orange-900"&gt;水果名稱&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;th class="border-2 border-orange-200 p-4 text-left text-orange-900"&gt;數量&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;tbody id="pictogram-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- 內容由 JavaScript 生成 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 隨機生成的練習題目 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="questions-container" class="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 題目由 JavaScript 生成 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- 控制按鈕 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mt-12 flex flex-col items-center border-t-2 pt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="checkAnswers()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-12 rounded-full text-2xl transition-all shadow-lg active:scale-95"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>檢查答案</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="result-summary" class="mt-6 text-center"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentData = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentQuestions = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const fruitPool = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "蘋果", emoji: "🍎" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "香蕉", emoji: "🍌" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "橙", emoji: "🍊" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "草莓", emoji: "🍓" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "葡萄", emoji: "🍇" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: "西瓜", emoji: "🍉" }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 初始化生成</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = generateExercise;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function generateExercise() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 1. 隨機挑選 4 種水果</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const selectedFruits = [...fruitPool].sort(() =&gt; 0.5 - Math.random()).slice(0, 4);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 2. 隨機生成數量 (3 到 10 之間)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentData = selectedFruits.map(f =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>...f,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>count: Math.floor(Math.random() * 8) + 3</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 3. 渲染象形圖</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tbody = document.getElementById('pictogram-body');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tbody.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentData.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let icons = "";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for(let i=0; i&lt;item.count; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>icons += `&lt;span class="icon"&gt;${item.emoji}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tbody.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="border-2 border-orange-200 p-4 font-bold text-center bg-orange-50"&gt;${item.name}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="border-2 border-orange-200 p-4 pictogram-cell"&gt;${icons}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 4. 動態生成題目</p>
+<p class="p1"><span class="Apple-converted-space">            </span>generateQuestions();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 重置結果顯示</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('result-summary').innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function generateQuestions() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('questions-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sorted = [...currentData].sort((a, b) =&gt; a.count - b.count);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const least = sorted[0];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const fruitA = currentData[0];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const fruitB = currentData[1];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const diff = Math.abs(fruitA.count - fruitB.count);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const compareText = fruitA.count &gt;= fruitB.count ? "多" : "少";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const fruitC = currentData[2];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const fruitD = currentData[3];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sum = fruitC.count + fruitD.count;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentQuestions = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>label: `1. 圖中共有多少個&lt;strong&gt;${currentData[0].name}&lt;/strong&gt;？`,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: currentData[0].count,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: "number"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>label: `2. 哪一種水果的數量&lt;strong&gt;最少&lt;/strong&gt;？`,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: least.name,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: "select",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: currentData.map(d =&gt; d.name)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>label: `3. &lt;strong&gt;${fruitA.name}&lt;/strong&gt;比&lt;strong&gt;${fruitB.name}&lt;/strong&gt;${compareText}多少個？`,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: diff,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: "number"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>label: `4. &lt;strong&gt;${fruitC.name}&lt;/strong&gt;和&lt;strong&gt;${fruitD.name}&lt;/strong&gt;合共有多少個？`,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: sum,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: "number"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentQuestions.forEach((q, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let inputHtml = "";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (q.type === "number") {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>inputHtml = `&lt;input type="number" id="ans-${index}" class="w-24 p-2 border-2 border-gray-300 rounded focus:border-orange-500 outline-none" placeholder="?"&gt; 個`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let optionsHtml = `&lt;option value=""&gt;請選擇&lt;/option&gt;` + q.options.map(o =&gt; `&lt;option value="${o}"&gt;${o}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>inputHtml = `&lt;select id="ans-${index}" class="p-2 border-2 border-gray-300 rounded focus:border-orange-500 outline-none"&gt;${optionsHtml}&lt;/select&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="question-item p-4 rounded-lg bg-gray-50 border-l-8 border-orange-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xl mb-3"&gt;${q.label}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${inputHtml}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="feedback-${index}" class="font-bold"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkAnswers() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let correctCount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentQuestions.forEach((q, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const input = document.getElementById(`ans-${index}`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const feedback = document.getElementById(`feedback-${index}`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const userVal = input.value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (userVal == q.answer) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>feedback.innerHTML = "✅ 正確";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>feedback.className = "text-green-600 font-bold";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>input.classList.remove('incorrect');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>input.classList.add('correct');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>correctCount++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>feedback.innerHTML = "❌ 不對喔";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>feedback.className = "text-red-600 font-bold";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>input.classList.remove('correct');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>input.classList.add('incorrect');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const summary = document.getElementById('result-summary');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (correctCount === currentQuestions.length) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>summary.innerHTML = `&lt;p class="text-3xl text-green-600 font-black"&gt;🌟 太棒了！獲得滿分！ 🌟&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>summary.innerHTML = `&lt;p class="text-xl text-orange-600 font-bold"&gt;你答對了 ${correctCount} 題，再接再厲！&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
